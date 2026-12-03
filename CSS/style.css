@@ -53,3 +53,46 @@ footer {
     padding: 10px;
     font-size: 0.95rem;
     color: rgba(176, 44, 44, 0.75);
+
+}
+
+
+:root{
+  --bg:#0d1216; --arrow:#f3e3b8; --glow:#ffb54a; --text:#e8eef0;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root:not([data-theme="light"]){color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0d1216}}
+:root[data-theme="dark"]{--bg:#0d1216}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage{position:relative;width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:#000}
+#room{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .5s}
+.floor{position:absolute;inset:0;perspective:70cqw;perspective-origin:50% 25cqw}
+.arrow{
+  position:absolute;aspect-ratio:1;transform:translate(-50%,-50%) rotateX(66deg);
+  appearance:none;border:0;background:none;padding:.8cqw;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;border-radius:2cqw;
+}
+.arrow{mix-blend-mode:normal}
+.arrow svg{width:100%;height:100%;fill:#f4f2ec;opacity:.82;transition:opacity .2s,filter .2s,transform .2s}
+.arrow use{filter:url(#paint)}
+.arrow:hover svg,.arrow:focus-visible svg{opacity:1;filter:none}
+.arrow:focus-visible{outline:.3cqw dashed rgba(243,227,184,.8);outline-offset:.2cqw}
+.arrow:active svg{transform:scale(.9)}
+.arrow.fired svg{animation:fire .5s ease-out}
+@keyframes fire{0%{filter:brightness(1.9)}100%{filter:brightness(1)}}
+.haut{left:50%;top:38.5cqw;width:8.5cqw}
+.gauche{left:28.5cqw;top:44.6cqw;width:10.5cqw}
+.droite{left:71.5cqw;top:44.6cqw;width:10.5cqw}
+.bas{left:50%;top:52.8cqw;width:15cqw}
+.haut svg{transform:rotate(0)}.droite svg{transform:rotate(90deg)}.bas svg{transform:rotate(180deg)}.gauche svg{transform:rotate(270deg)}
+.haut:active svg{transform:rotate(0) scale(.9)}.droite:active svg{transform:rotate(90deg) scale(.9)}
+.bas:active svg{transform:rotate(180deg) scale(.9)}.gauche:active svg{transform:rotate(270deg) scale(.9)}
+.msg{position:absolute;top:2.2cqw;left:50%;transform:translateX(-50%);font-size:1.6cqw;padding:.7cqw 1.6cqw;background:rgba(13,18,22,.72);border-radius:1cqw;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.msg.show{opacity:1}
+@media (prefers-reduced-motion:reduce){.arrow.fired svg{animation:none}#room{transition:none}}
+
+
+    
