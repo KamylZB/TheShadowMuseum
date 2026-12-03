@@ -1,0 +1,55 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* L'image floutée fixée sur tout l'écran */
+body::before {
+    content: "";
+    position: fixed; /* Reste fixé sur tout l'écran même si on scrolle */
+    inset: -15px;    /* Légèrement plus grand pour éviter les bords blancs du flou */
+    background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), 
+                url('../images/background.jpg') center/cover no-repeat;
+    filter: blur(6px);
+    z-index: -1;
+}
+
+p {
+    font-size: 1.2rem;
+    text-align: center;
+    margin-top: 20px;
+    padding: 1px;
+    width: 80%;
+}
+h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+footer {
+    position: fixed;
+    bottom: 40px; /* Plus propre et évite de toucher le bouton sur petit écran */
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.footer-text {
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.95rem;
+    color: rgba(176, 44, 44, 0.75);
