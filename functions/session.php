@@ -21,4 +21,6 @@ function demarrerPartie() {
     $_SESSION['score'] = 0;
     $_SESSION['coups'] = 0;
     $_SESSION['trouvees'] = 1;   // la case de départ
+
+    reveler();
 }

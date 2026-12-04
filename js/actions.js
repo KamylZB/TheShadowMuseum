@@ -54,12 +54,19 @@ function dessinerCarte(etat) {
   for (let y = 0; y < taille; y++) {
     for (let x = 0; x < taille; x++) {
       const caseCarte = carte.children[y * taille + x];
-      caseCarte.className = etat.carte[y][x] == 1 ? "visitee" : "";
+      const valeur = etat.carte[y][x];
+      caseCarte.className = valeur == 1 ? 'visitee' : (valeur == 2 ? 'mur' : '');
       if (x == etat.x && y == etat.y) {
         caseCarte.classList.add("ici");
       }
     }
   }
+}
+// Cache les flèches vers les endroits où on ne peut pas aller
+function majFleches(etat) {
+  document.querySelectorAll('.arrow').forEach(function (bouton) {
+    bouton.hidden = !etat.portes.includes(bouton.dataset.id);
+  });
 }
 
 // Au chargement de la page : on affiche la carte de la partie en cours

@@ -17,3 +17,15 @@ function visiter() {
         $_SESSION['score'] -= PTS_PENALITE;
     }
 }
+// Marque comme "vues" les cases bloquées juste à côté du joueur (haut, bas, gauche, droite)
+function reveler() {
+    $dirs = [[0, -1], [0, 1], [-1, 0], [1, 0]];
+    foreach ($dirs as $d) {
+        $x = $_SESSION['x'] + $d[0];
+        $y = $_SESSION['y'] + $d[1];
+        $dansGrille = $x >= 0 && $x < TAILLE_GRILLE && $y >= 0 && $y < TAILLE_GRILLE;
+        if ($dansGrille && $_SESSION['grille'][$y][$x]['type'] == T_BLOQUEE) {
+            $_SESSION['grille'][$y][$x]['vue'] = true;
+        }
+    }
+}

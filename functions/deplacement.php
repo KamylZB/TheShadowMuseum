@@ -40,4 +40,18 @@ function deplacer($direction) {
     $_SESSION['y'] = $y;
     visiter();
     return true;
+    // Renvoie la liste des directions où le joueur peut aller
+    function portes() {
+        $dirs = ['haut' => [0, -1], 'bas' => [0, 1], 'gauche' => [-1, 0], 'droite' => [1, 0]];
+        $liste = [];
+        foreach ($dirs as $nom => $d) {
+            $x = $_SESSION['x'] + $d[0];
+            $y = $_SESSION['y'] + $d[1];
+            $dansGrille = $x >= 0 && $x < TAILLE_GRILLE && $y >= 0 && $y < TAILLE_GRILLE;
+            if ($dansGrille && $_SESSION['grille'][$y][$x]['type'] != T_BLOQUEE) {
+                $liste[] = $nom;
+            }
+        }
+        return $liste;
+}
 }

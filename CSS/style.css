@@ -102,4 +102,5 @@ body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Geo
 #carte .visitee{ background:#e0b84a; }                         /* salle visitée : colorée */
 #carte .ici{ outline:.3cqw solid #fff; outline-offset:-.1cqw; } /* où se trouve le joueur */
 
-    
+.arrow[hidden]{display:none}          /* sans ça, hidden est ignoré à cause du display:flex */
+#carte .mur{ background:#8a2f2f; }    /* case bloquée repérée : rouge */

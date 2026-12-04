@@ -23,10 +23,13 @@ if (isset($_GET['dir'])) {
 $carte = [];
 for ($y = 0; $y < TAILLE_GRILLE; $y++) {
     for ($x = 0; $x < TAILLE_GRILLE; $x++) {
-        if ($_SESSION['grille'][$y][$x]['type'] == T_VISITEE) {
-            $carte[$y][$x] = 1;
+        $type = $_SESSION['grille'][$y][$x]['type'];
+        if ($type == T_VISITEE) {
+            $carte[$y][$x] = 1;        // salle visitée
+        } elseif ($type == T_BLOQUEE && isset($_SESSION['grille'][$y][$x]['vue'])) {
+            $carte[$y][$x] = 2;        // case bloquée repérée
         } else {
-            $carte[$y][$x] = 0;
+            $carte[$y][$x] = 0;        // inconnue
         }
     }
 }
@@ -41,5 +44,6 @@ echo json_encode([
     'trouvees' => $_SESSION['trouvees'],
     'total'    => TOTAL_SALLES,
     'fini'     => $_SESSION['trouvees'] >= TOTAL_SALLES,
+    'portes'   => portes(),
     'carte'    => $carte
 ]);
