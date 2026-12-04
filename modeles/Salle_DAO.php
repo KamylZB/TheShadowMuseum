@@ -70,5 +70,7 @@ class Salle_DAO {
         }
         return $salles;
     }
+
+    
 }
 
