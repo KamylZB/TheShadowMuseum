@@ -125,3 +125,14 @@ body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Geo
 #hQuestion{font-size:2.2cqw;font-style:italic}
 .rep{font-size:2cqw;padding:.8cqw 3cqw;border:0;border-radius:1cqw;cursor:pointer;margin:0 1cqw}
 .msg{z-index:20}   /* les messages restent visibles au-dessus des panneaux */
+/* Panneau d'histoire : deux étapes (texte, puis question) */
+#hEtape1[hidden], #hEtape2[hidden]{display:none}
+#hEtape1, #hEtape2{display:flex;flex-direction:column;align-items:center;gap:1.5cqw}
+
+/* Écran du pseudo */
+#pseudo{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:1.5cqw;background:rgba(13,18,22,.95);text-align:center}
+#pseudo[hidden]{display:none}
+#pseudo h2{font-size:3cqw}
+#pseudoSaisie{font-size:2.2cqw;padding:.8cqw 1.5cqw;border-radius:1cqw;border:0;text-align:center}
+#fin #finEnreg{font-size:1.8cqw;opacity:.8}

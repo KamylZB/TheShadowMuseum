@@ -8,21 +8,35 @@ if (!isset($_SESSION['grille'])) {
     demarrerPartie();
 }
 
-// Bouton Rejouer : on repart d'une nouvelle partie
+// Bouton Rejouer : on repart d'une nouvelle partie, et on redemande le pseudo
 if (isset($_GET['nouvelle'])) {
     demarrerPartie();
+    unset($_SESSION['pseudo']);
 }
 
-// Déplacement
+// Pseudo choisi : on le garde (20 caractères max) et on lance une partie neuve
+if (isset($_GET['pseudo'])) {
+    $pseudo = mb_substr(trim($_GET['pseudo']), 0, 20);
+    if ($pseudo !== '') {
+        $_SESSION['pseudo'] = $pseudo;
+        $_SESSION['dernier_pseudo'] = $pseudo;
+        demarrerPartie();
+    }
+}
+
+// Tant qu'il n'y a pas de pseudo, on ne peut ni bouger ni répondre
 $ok = false;
-if (isset($_GET['dir'])) {
-    $ok = deplacer($_GET['dir']);
-}
-
-// Réponse à la question Vrai/Faux (1 ou 0)
 $juste = null;
-if (isset($_GET['reponse'])) {
-    $juste = repondre($_GET['reponse']);
+if (isset($_SESSION['pseudo'])) {
+    // Déplacement
+    if (isset($_GET['dir'])) {
+        $ok = deplacer($_GET['dir']);
+    }
+
+    // Réponse à la question Vrai/Faux (1 ou 0)
+    if (isset($_GET['reponse'])) {
+        $juste = repondre($_GET['reponse']);
+    }
 }
 
 // Histoire à afficher s'il y en a une en attente (sans la bonne réponse !)
@@ -54,7 +68,20 @@ for ($y = 0; $y < TAILLE_GRILLE; $y++) {
 // Partie finie = toutes les salles visitées ET plus de question en attente
 $fini = $_SESSION['trouvees'] >= TOTAL_SALLES && !isset($_SESSION['question_en_attente']);
 
+// Fin de partie : on enregistre le score final une seule fois
+if ($fini && isset($_SESSION['pseudo']) && !isset($_SESSION['score_enregistre'])) {
+    try {
+        enregistrerScore($_SESSION['pseudo'], $_SESSION['score']);
+        $_SESSION['score_enregistre'] = true;
+    } catch (PDOException $e) {
+        // base indisponible : on réessaiera à la prochaine requête
+    }
+}
+
 echo json_encode([
+    'pseudo'   => $_SESSION['pseudo'] ?? null,
+    'dernier'  => $_SESSION['dernier_pseudo'] ?? '',
+    'enregistre' => isset($_SESSION['score_enregistre']),
     'ok'       => $ok,
     'juste'    => $juste,
     'histoire' => $histoire,

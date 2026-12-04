@@ -64,13 +64,24 @@ require_once 'includes/include.php';
     <div id="carte"></div>
     <button class="nouvelle coin">Nouvelle partie</button>
 
+        <div id="pseudo" hidden>
+    <h2>Qui visite le musée ?</h2>
+    <input id="pseudoSaisie" type="text" maxlength="20" placeholder="Votre pseudo" autocomplete="off">
+    <button id="pseudoOk" class="rep">Commencer</button>
+    </div>
+
         <div id="histoire" hidden>
     <h2 id="hTitre"></h2>
-    <div id="hTexte"></div>
-    <div id="hQuestion"></div>
-    <div>
-        <button class="rep" data-rep="1">Vrai</button>
-        <button class="rep" data-rep="0">Faux</button>
+    <div id="hEtape1">
+        <div id="hTexte"></div>
+        <button id="hContinuer" class="rep">Continuer</button>
+    </div>
+    <div id="hEtape2" hidden>
+        <div id="hQuestion"></div>
+        <div>
+            <button class="rep" data-rep="1">Vrai</button>
+            <button class="rep" data-rep="0">Faux</button>
+        </div>
     </div>
     </div>
 
@@ -78,6 +89,7 @@ require_once 'includes/include.php';
     <h2>Musée terminé !</h2>
     <div>Score : <span id="finScore"></span></div>
     <div>Coups : <span id="finCoups"></span></div>
+    <div id="finEnreg"></div>
     <button class="nouvelle">Rejouer</button>
     </div>
     <div class="floor" role="group" aria-label="Flèches au sol">

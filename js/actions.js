@@ -6,6 +6,8 @@ const msg = document.getElementById("msg");
 const carte = document.getElementById("carte");
 const fin = document.getElementById("fin");
 const panneau = document.getElementById("histoire");
+const panneauPseudo = document.getElementById("pseudo");
+const saisie = document.getElementById("pseudoSaisie");
 let timer;
 
 // Affiche un message en haut de l'écran pendant 1,8 seconde
@@ -48,6 +50,17 @@ function majFleches(etat) {
 
 // Met à jour toute la page avec la réponse de PHP : carte, flèches, histoire, écran de fin
 function majPage(etat) {
+  // Pas encore de pseudo : on le demande avant de jouer
+  if (etat.pseudo === null) {
+    if (panneauPseudo.hidden) {
+      saisie.value = etat.dernier;
+      panneauPseudo.hidden = false;
+      saisie.focus();
+    }
+  } else {
+    panneauPseudo.hidden = true;
+  }
+
   dessinerCarte(etat);
   majFleches(etat);
 
@@ -56,6 +69,11 @@ function majPage(etat) {
     document.getElementById("hTitre").textContent = etat.histoire.titre;
     document.getElementById("hTexte").textContent = etat.histoire.texte;
     document.getElementById("hQuestion").textContent = etat.histoire.question;
+    if (panneau.hidden) {
+      // Nouvelle histoire : on commence par le texte, la question vient après
+      document.getElementById("hEtape1").hidden = false;
+      document.getElementById("hEtape2").hidden = true;
+    }
     panneau.hidden = false;
   } else {
     panneau.hidden = true;
@@ -65,6 +83,8 @@ function majPage(etat) {
   if (etat.fini) {
     document.getElementById("finScore").textContent = etat.score;
     document.getElementById("finCoups").textContent = etat.coups;
+    document.getElementById("finEnreg").textContent =
+      etat.enregistre ? "Score enregistré pour " + etat.pseudo + " !" : "Enregistrement du score impossible.";
     fin.hidden = false;
   } else {
     fin.hidden = true;
@@ -101,6 +121,17 @@ async function repondre(valeur) {
   }
 }
 
+// Envoie le pseudo choisi et lance la partie
+async function validerPseudo() {
+  const pseudo = saisie.value.trim();
+  if (pseudo == "") {
+    saisie.focus();
+    return;
+  }
+  const reponse = await fetch("api.php?pseudo=" + encodeURIComponent(pseudo));
+  majPage(await reponse.json());
+}
+
 // Recommence une partie de zéro
 async function nouvellePartie() {
   // Si la partie n'est pas finie, on demande confirmation
@@ -119,8 +150,22 @@ document.querySelectorAll(".arrow").forEach(function (bouton) {
   });
 });
 
+// Bouton "Commencer" du pseudo (ou touche Entrée)
+document.getElementById("pseudoOk").addEventListener("click", validerPseudo);
+saisie.addEventListener("keydown", function (e) {
+  if (e.key == "Enter") {
+    validerPseudo();
+  }
+});
+
+// Bouton "Continuer" : passe du texte de l'histoire à la question
+document.getElementById("hContinuer").addEventListener("click", function () {
+  document.getElementById("hEtape1").hidden = true;
+  document.getElementById("hEtape2").hidden = false;
+});
+
 // Boutons Vrai / Faux
-document.querySelectorAll(".rep").forEach(function (bouton) {
+document.querySelectorAll(".rep[data-rep]").forEach(function (bouton) {
   bouton.addEventListener("click", function () {
     repondre(bouton.dataset.rep);
   });
