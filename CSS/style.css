@@ -94,5 +94,12 @@ body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Geo
 .msg.show{opacity:1}
 @media (prefers-reduced-motion:reduce){.arrow.fired svg{animation:none}#room{transition:none}}
 
+#carte{
+  position:absolute; top:2cqw; right:2cqw; width:14cqw; aspect-ratio:1;
+  display:grid; grid-template:repeat(var(--n),1fr) / repeat(var(--n),1fr); gap:.2cqw;
+}
+#carte div{ background:#2b3035; transition:background .5s; }   /* case inconnue : grise */
+#carte .visitee{ background:#e0b84a; }                         /* salle visitée : colorée */
+#carte .ici{ outline:.3cqw solid #fff; outline-offset:-.1cqw; } /* où se trouve le joueur */
 
     

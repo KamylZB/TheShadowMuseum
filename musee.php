@@ -6,8 +6,8 @@ require_once 'includes/include.php';
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="./js/actions.js"></script>
-<style src="./CSS/style.css"></style>
+<script src="./js/actions.js" defer></script>
+<link rel="stylesheet" href="CSS/style.css">
 <title>La salle</title>
 
 
@@ -60,9 +60,9 @@ require_once 'includes/include.php';
     <ellipse cx="800" cy="130" rx="40" ry="10" fill="#ffe3a8"/>
   </svg>
 
-  <div class="msg" id="msg" role="status" aria-live="polite"></div>
-
-  <div class="floor" role="group" aria-label="Flèches au sol">
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <div id="carte"></div>
+    <div class="floor" role="group" aria-label="Flèches au sol">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <symbol id="fleche" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 14.4 Q52.5 14.6 54.5 17.5 L81 47.5 Q83 50 81 51.2 Q73 52.5 64.5 50.8 L64.2 83.5 Q64.2 85.5 62 85.7 L38.2 85.2 Q37 85 36.9 83.5 L37 52 Q30 52.5 19.8 51.5 Q18 51 19.5 48.5 L45 17.5 Q47.5 14.5 50 14.4 Z M50 19.8 L74.8 47.6 L59.8 47.5 L59.2 81 L41.6 81.2 L41.7 48.3 L26.4 46.7 Z"/></symbol>
       <filter id="paint" x="-5%" y="-5%" width="110%" height="110%">

@@ -1,10 +1,8 @@
+<?php
 
-
- <?php
-include_once 'includes/include.php';
-const T_VIDE = 0;
-const T_HISTOIRE = 1;
-const T_BLOQUEE = 2;
+const T_HISTOIRE = 1;   // salle avec une histoire, pas encore visitée
+const T_BLOQUEE = 2;    // case grisée : on ne peut pas y aller
+const T_VISITEE = 3;    // salle d'histoire déjà visitée (utilisée plus tard)
 
 // Dit si une des 8 cases autour de (x, y) est déjà bloquée
 function voisinBloque($grille, $x, $y) {
@@ -22,19 +20,22 @@ function voisinBloque($grille, $x, $y) {
     return false;
 }
 
-function genererGrille($taille, $nbHistoires, $nbBloquees) {
+function genererGrille($taille, $nbBloquees) {
 
-    // 1. Grille vide + liste de toutes les coordonnées
+    // Toutes les cases qui ne sont pas bloquées ont une histoire
+    $nbHistoires = $taille * $taille - $nbBloquees;
+
+    // 1. Grille où toutes les cases sont des histoires + liste de toutes les coordonnées
     $grille = [];
     $coords = [];
     for ($y = 0; $y < $taille; $y++) {
         for ($x = 0; $x < $taille; $x++) {
-            $grille[$y][$x] = ['type' => T_VIDE, 'id' => 0];
+            $grille[$y][$x] = ['type' => T_HISTOIRE, 'id' => 0];
             $coords[] = [$x, $y];
         }
     }
 
-    // 2. On mélange les coordonnées : parcourir cette liste = parcourir la grille au hasard
+    // 2. On mélange les coordonnées
     shuffle($coords);
 
     // 3. Cases bloquées (jamais deux qui se touchent, même en diagonale)
@@ -50,33 +51,23 @@ function genererGrille($taille, $nbHistoires, $nbBloquees) {
     }
     // Tirage raté (très rare) : on recommence
     if ($placees < $nbBloquees) {
-        return genererGrille($taille, $nbHistoires, $nbBloquees);
+        return genererGrille($taille, $nbBloquees);
     }
 
-    // 4. Salles d'histoire : ids de 1 à $nbHistoires, sur des cases encore vides
-    $nb = 0;
-    foreach ($coords as $c) {
-        if ($nb == $nbHistoires) break;
-        $x = $c[0];
-        $y = $c[1];
-        if ($grille[$y][$x]['type'] == T_VIDE) {
-            $nb++;
-            $grille[$y][$x]['type'] = T_HISTOIRE;
-            $grille[$y][$x]['id'] = $nb;
-        }
-    }
-
-    // 5. Toutes les autres cases reçoivent les ids suivants ($nbHistoires + 1, +2, ...)
-    $idSuivant = $nbHistoires + 1;
+    // 4. Ids : les histoires reçoivent 1, 2, 3... et les cases bloquées les ids suivants
+    $idHistoire = 1;
+    $idBloquee = $nbHistoires + 1;
     foreach ($coords as $c) {
         $x = $c[0];
         $y = $c[1];
-        if ($grille[$y][$x]['type'] != T_HISTOIRE) {
-            $grille[$y][$x]['id'] = $idSuivant;
-            $idSuivant++;
+        if ($grille[$y][$x]['type'] == T_HISTOIRE) {
+            $grille[$y][$x]['id'] = $idHistoire;
+            $idHistoire++;
+        } else {
+            $grille[$y][$x]['id'] = $idBloquee;
+            $idBloquee++;
         }
     }
 
     return $grille;
 }
-

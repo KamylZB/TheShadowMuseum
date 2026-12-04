@@ -1,46 +1,70 @@
-
-// Pour l'instant, chaque flèche ne fait que réagir au clic.
-// Plus tard : remplir "action" (ce qu'elle fait) et "fond" (le nouveau décor).
-const FLECHES = {
-  haut:   { nom: "Porte du fond",   fond: null, action: () => {} },
-  bas:    { nom: "Porte derrière vous (invisible)", fond: null, action: () => {} },
-  gauche: { nom: "Porte de gauche", fond: null, action: () => {} },
-  droite: { nom: "Porte de droite", fond: null, action: () => {} }
-};
-
-const msg = document.getElementById('msg');
+const msg = document.getElementById("msg");
 let timer;
-function afficher(texte){
+
+// Affiche un message en haut de l'écran pendant 1,8 seconde
+function afficher(texte) {
   msg.textContent = texte;
-  msg.classList.add('show');
+  msg.classList.add("show");
   clearTimeout(timer);
-  timer = setTimeout(() => msg.classList.remove('show'), 1800);
+  timer = setTimeout(() => msg.classList.remove("show"), 1800);
 }
 
-
-document.getElementByClassName("arrow top").addEventListener('click', topRoom());
-
-document.getElementByClassName("arrow bot").addEventListener('click', botRoom());
-
-document.getElementByClassName("arrow right").addEventListener('click', rightRoom());
-
-document.getElementByClassName("arrow left").addEventListener('click', leftRoom());
-
-
-
-
-function topRoom(){
-
+// Envoie la direction à PHP et affiche le résultat
+async function bouger(direction) {
+  const reponse = await fetch("api.php?dir=" + direction);
+  const etat = await reponse.json();
+  dessinerCarte(etat);
+  if (etat.ok) {
+    afficher(
+      "Score : " +
+        etat.score +
+        " | Coups : " +
+        etat.coups +
+        " | Salles : " +
+        etat.trouvees +
+        "/" +
+        etat.total,
+    );
+  } else {
+    afficher("Impossible d'aller par là");
+  }
+  console.log(etat); // pour voir la réponse complète dans la console du navigateur (F12)
 }
 
-function botRoom(){
+// Chaque flèche appelle bouger() avec sa direction (haut, bas, gauche, droite)
+document.querySelectorAll(".arrow").forEach(function (bouton) {
+  bouton.addEventListener("click", function () {
+    bouger(bouton.dataset.id);
+  });
+});
 
+const carte = document.getElementById("carte");
+
+// Dessine la carte : crée les cases la première fois, puis colore les cases visitées
+function dessinerCarte(etat) {
+  const taille = etat.carte.length;
+
+  if (carte.children.length == 0) {
+    carte.style.setProperty("--n", taille);
+    for (let i = 0; i < taille * taille; i++) {
+      carte.appendChild(document.createElement("div"));
+    }
+  }
+
+  for (let y = 0; y < taille; y++) {
+    for (let x = 0; x < taille; x++) {
+      const caseCarte = carte.children[y * taille + x];
+      caseCarte.className = etat.carte[y][x] == 1 ? "visitee" : "";
+      if (x == etat.x && y == etat.y) {
+        caseCarte.classList.add("ici");
+      }
+    }
+  }
 }
 
-function rightRoom(){
-
+// Au chargement de la page : on affiche la carte de la partie en cours
+async function charger() {
+  const reponse = await fetch("api.php");
+  dessinerCarte(await reponse.json());
 }
-
-function leftRoom(){
-
-}
+charger();
