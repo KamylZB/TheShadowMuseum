@@ -104,3 +104,24 @@ body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Geo
 
 .arrow[hidden]{display:none}          /* sans ça, hidden est ignoré à cause du display:flex */
 #carte .mur{ background:#8a2f2f; }    /* case bloquée repérée : rouge */
+
+/* Bouton "Nouvelle partie" sous la carte */
+.coin{position:absolute;top:17cqw;right:2cqw;z-index:5;font-size:1.3cqw;padding:.5cqw 1.2cqw;
+  border:0;border-radius:.8cqw;cursor:pointer}
+
+/* Écran de fin */
+#fin{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:1.5cqw;background:rgba(13,18,22,.9);text-align:center}
+#fin[hidden]{display:none}   /* sans ça, hidden est ignoré à cause du display:flex */
+#fin h2{font-size:4cqw}
+#fin div{font-size:2.4cqw}
+#fin button{font-size:2cqw;padding:.8cqw 2.4cqw;border:0;border-radius:1cqw;cursor:pointer}
+
+#histoire{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:1.5cqw;padding:6cqw;background:rgba(13,18,22,.93);text-align:center}
+#histoire[hidden]{display:none}
+#hTitre{font-size:3cqw}
+#hTexte{font-size:2cqw;max-width:60cqw;line-height:1.5}
+#hQuestion{font-size:2.2cqw;font-style:italic}
+.rep{font-size:2cqw;padding:.8cqw 3cqw;border:0;border-radius:1cqw;cursor:pointer;margin:0 1cqw}
+.msg{z-index:20}   /* les messages restent visibles au-dessus des panneaux */

@@ -21,6 +21,7 @@ function demarrerPartie() {
     $_SESSION['score'] = 0;
     $_SESSION['coups'] = 0;
     $_SESSION['trouvees'] = 1;   // la case de départ
+    unset($_SESSION['question_en_attente']);   // pas de question au début d'une partie
 
     reveler();
 }
