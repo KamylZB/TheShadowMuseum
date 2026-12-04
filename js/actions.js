@@ -29,18 +29,18 @@ document.getElementByClassName("arrow left").addEventListener('click', leftRoom(
 
 
 
-topRoom(){
-    
-}
-
-botRoom(){
+function topRoom(){
 
 }
 
-rightRoom(){
+function botRoom(){
 
 }
 
-leftRoom(){
+function rightRoom(){
+
+}
+
+function leftRoom(){
 
 }
