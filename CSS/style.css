@@ -117,22 +117,46 @@ body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Geo
 #fin div{font-size:2.4cqw}
 #fin button{font-size:2cqw;padding:.8cqw 2.4cqw;border:0;border-radius:1cqw;cursor:pointer}
 
-#histoire{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:1.5cqw;padding:6cqw;background:rgba(13,18,22,.93);text-align:center}
-#histoire[hidden]{display:none}
-#hTitre{font-size:3cqw}
-#hTexte{font-size:2cqw;max-width:60cqw;line-height:1.5}
-#hQuestion{font-size:2.2cqw;font-style:italic}
-.rep{font-size:2cqw;padding:.8cqw 3cqw;border:0;border-radius:1cqw;cursor:pointer;margin:0 1cqw}
 .msg{z-index:20}   /* les messages restent visibles au-dessus des panneaux */
 /* Panneau d'histoire : deux étapes (texte, puis question) */
 #hEtape1[hidden], #hEtape2[hidden]{display:none}
 #hEtape1, #hEtape2{display:flex;flex-direction:column;align-items:center;gap:1.5cqw}
 
-/* Écran du pseudo */
-#pseudo{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:1.5cqw;background:rgba(13,18,22,.95);text-align:center}
-#pseudo[hidden]{display:none}
-#pseudo h2{font-size:3cqw}
-#pseudoSaisie{font-size:2.2cqw;padding:.8cqw 1.5cqw;border-radius:1cqw;border:0;text-align:center}
 #fin #finEnreg{font-size:1.8cqw;opacity:.8}
+
+/* ===== Galerie classique : HUD, pingouin guide et bulles ===== */
+.hud-score{position:absolute;top:2cqw;left:2cqw;z-index:6;background:rgba(250,246,238,.94);
+  border:.2cqw solid #b8860b;color:#3e2723;padding:.7cqw 1.6cqw;border-radius:2cqw;font-weight:bold;
+  font-size:1.5cqw;box-shadow:0 .3cqw 1cqw rgba(0,0,0,.25)}
+.coin{background:rgba(169,50,38,.92);color:#fff;border:.2cqw solid #922b21;font-weight:bold}
+#carte{box-sizing:border-box;padding:.4cqw;background:rgba(253,250,242,.92);border:.2cqw solid #c59b27;border-radius:.6cqw}
+.arrow svg{fill:#8c6218;opacity:.9}
+.arrow:hover svg,.arrow:focus-visible svg{opacity:1}
+
+#pingouin{position:absolute;left:1cqw;bottom:0;height:30cqw;width:auto;z-index:7;pointer-events:none;
+  filter:drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.35))}
+#pingouin[hidden]{display:none}
+
+/* Bulle de dialogue du pingouin (style cartel de musée) */
+#histoire,#pseudo,#bulleInfo{position:absolute;z-index:8;left:21cqw;bottom:20cqw;width:42cqw;box-sizing:border-box;
+  padding:1.6cqw 2cqw;background:rgba(253,250,242,.97);border:.25cqw solid #c59b27;border-radius:1.4cqw;
+  color:#2c241b;text-align:left;box-shadow:0 1cqw 3cqw rgba(35,25,15,.35);
+  display:flex;flex-direction:column;gap:1cqw}
+#histoire[hidden],#pseudo[hidden],#bulleInfo[hidden]{display:none}
+#histoire::before,#pseudo::before,#bulleInfo::before,#histoire::after,#pseudo::after,#bulleInfo::after{
+  content:"";position:absolute;left:-1.8cqw;bottom:3cqw;border:1cqw solid transparent;border-right-width:1.8cqw;border-left-width:0}
+#histoire::before,#pseudo::before,#bulleInfo::before{border-right-color:#c59b27;left:-2.05cqw}
+#histoire::after,#pseudo::after,#bulleInfo::after{border-right-color:rgba(253,250,242,.97)}
+#histoire h2,#pseudo h2{margin:0;font-size:2cqw;color:#8c6218;border-bottom:.1cqw solid rgba(197,155,39,.4);padding-bottom:.5cqw}
+#hTexte{font-size:1.6cqw;line-height:1.5;color:#4a3f35}
+#hQuestion{font-size:1.7cqw;font-weight:bold;line-height:1.4;color:#1f1912;font-style:normal}
+#pseudo div{font-size:1.6cqw}
+#bulleInfo{font-size:1.7cqw;font-weight:bold;line-height:1.4;bottom:24cqw}
+#hEtape1,#hEtape2{align-items:flex-start}
+.rep{font-size:1.5cqw;padding:.6cqw 2.2cqw;border:0;border-radius:.6cqw;cursor:pointer;margin:0 1cqw 0 0;
+  font-weight:bold;color:#fff;box-shadow:0 .2cqw .6cqw rgba(0,0,0,.2)}
+.rep[data-rep="1"]{background:#27ae60}
+.rep[data-rep="0"]{background:#c0392b}
+#hContinuer,#pseudoOk{background:#b8860b}
+#pseudoSaisie{font-size:1.7cqw;padding:.6cqw 1.2cqw;border-radius:.6cqw;border:.15cqw solid #c59b27;text-align:left;
+  background:#fff;color:#2c241b}
