@@ -4,6 +4,9 @@
     define('DB_USER', 'root');
     define('DB_PASS', '');
 
-    define('TAILLE_GRILLE', 10);
-    
+    define('TAILLE_GRILLE', 8);     // remplace le 10
+    define('NB_HISTOIRES', 20);
+    define('NB_BLOQUEES', 10);
+    define('PTS_DECOUVERTE', 10);
+    define('PTS_PENALITE', 2);
 ?>

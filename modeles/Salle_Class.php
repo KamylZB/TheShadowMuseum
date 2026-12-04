@@ -1,5 +1,5 @@
 <?php
-
+include_once 'includes/include.php';
 class Salle {
     private int $id;
     private string $nom;

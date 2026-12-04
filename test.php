@@ -1,5 +1,6 @@
 <?php
+    include_once '/includes/include.php';
 
-    function caca() {
-        echo "caca";
-    }
+    echo '<pre>';
+    print_r(genererGrille(8, 20, 10));
+    
